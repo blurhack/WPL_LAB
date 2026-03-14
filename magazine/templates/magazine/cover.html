@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Magazine Cover Designer</title>
+    <link rel="stylesheet" href="{% static 'magazine/style.css' %}">
+</head>
+<body>
+    <div class="editor">
+        <h2>🎨 Design Your Magazine Cover</h2>
+        <form method="POST" enctype="multipart/form-data" id="coverForm">
+            {% csrf_token %}
+            <label>Headline:</label>
+            <input type="text" name="message" id="headline" value="{{ message }}"><br>
+
+            <label>Background Color:</label>
+            <input type="color" name="bg_color" id="bgColor" value="{{ bg_color }}"><br>
+
+            <label>Font Size:</label>
+            <input type="range" name="font_size" id="fontSize" min="24" max="96" value="{{ font_size }}"><br>
+
+            <label>Font Color:</label>
+            <input type="color" name="font_color" id="fontColor" value="{{ font_color }}"><br>
+
+            <label>Font Family:</label>
+            <select name="font_family" id="fontFamily">
+                <option value="Georgia" {% if font_family == "Georgia" %}selected{% endif %}>Georgia</option>
+                <option value="Arial" {% if font_family == "Arial" %}selected{% endif %}>Arial</option>
+                <option value="Courier New" {% if font_family == "Courier New" %}selected{% endif %}>Courier New</option>
+                <option value="Orbitron" {% if font_family == "Orbitron" %}selected{% endif %}>Orbitron</option>
+            </select><br>
+
+            <label>Upload Image:</label>
+            <input type="file" name="image_file" accept="image/*"><br>
+
+            <label>Image Position:</label>
+            <select name="image_position" id="imagePosition">
+                <option value="center" {% if image_position == "center" %}selected{% endif %}>Center</option>
+                <option value="top" {% if image_position == "top" %}selected{% endif %}>Top</option>
+                <option value="bottom" {% if image_position == "bottom" %}selected{% endif %}>Bottom</option>
+            </select><br>
+
+            <button type="submit">Save Cover</button>
+        </form>
+    </div>
+
+    <div class="cover" id="coverPreview" style="background-color: {{ bg_color }};">
+        {% if image_url %}
+        <img src="{{ image_url }}" alt="Cover Image" class="cover-image {{ image_position }}">
+        {% endif %}
+        <h1 id="previewHeadline"
+            style="color: {{ font_color }};
+                   font-size: {{ font_size }}px;
+                   font-family: {{ font_family }};">
+            {{ message }}
+        </h1>
+    </div>
+
+    <script>
+        // Live preview updates
+        const headlineInput = document.getElementById("headline");
+        const previewHeadline = document.getElementById("previewHeadline");
+        const bgColorInput = document.getElementById("bgColor");
+        const coverPreview = document.getElementById("coverPreview");
+        const fontSizeInput = document.getElementById("fontSize");
+        const fontColorInput = document.getElementById("fontColor");
+        const fontFamilyInput = document.getElementById("fontFamily");
+
+        headlineInput.addEventListener("input", () => {
+            previewHeadline.textContent = headlineInput.value;
+        });
+        bgColorInput.addEventListener("input", () => {
+            coverPreview.style.backgroundColor = bgColorInput.value;
+        });
+        fontSizeInput.addEventListener("input", () => {
+            previewHeadline.style.fontSize = fontSizeInput.value + "px";
+        });
+        fontColorInput.addEventListener("input", () => {
+            previewHeadline.style.color = fontColorInput.value;
+        });
+        fontFamilyInput.addEventListener("change", () => {
+            previewHeadline.style.fontFamily = fontFamilyInput.value;
+        });
+    </script>
+</body>
+</html>

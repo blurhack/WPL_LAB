@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Captcha Verification</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 50px; }
+        input, button { padding: 8px; margin: 5px; }
+        #captchaText { font-weight: bold; font-size: 20px; background-color: #eee; padding: 5px 10px; letter-spacing: 2px; }
+        #message { font-weight: bold; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Captcha Verification</h1>
+
+    <p>Enter the text you see below:</p>
+    <div id="captchaText">{{ captcha_text }}</div>
+
+    <input type="text" id="captchaInput" placeholder="Enter captcha here">
+    <button onclick="checkCaptcha()">Submit</button>
+
+    <p id="message"></p>
+
+    <script>
+        let captcha = "{{ captcha_text }}";
+        let attempts = 0;
+
+        function checkCaptcha() {
+            const userInput = document.getElementById("captchaInput").value;
+            const msg = document.getElementById("message");
+
+            if(userInput === captcha){
+                msg.style.color = "green";
+                msg.innerText = "Captcha matched successfully!";
+            } else {
+                attempts++;
+                msg.style.color = "red";
+                msg.innerText = `Captcha mismatch! Attempt ${attempts} of 3`;
+
+                if(attempts >= 3){
+                    document.getElementById("captchaInput").disabled = true;
+                    msg.innerText = "Too many wrong attempts! Input disabled.";
+                }
+            }
+        }
+    </script>
+</body>
+</html>

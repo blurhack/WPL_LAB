@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Student Details Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            background-color: #f0f8ff;
+        }
+        h1, h2 {
+            color: #b3a465;
+        }
+        form {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            width: 400px;
+            animation: slideDown 0.5s ease;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        textarea {
+            width: 600px;
+            transition: all 0.5s ease;
+            opacity: 0;
+        }
+        textarea.show {
+            opacity: 1;
+        }
+        @keyframes slideDown {
+            from {transform: translateY(-20px); opacity: 0;}
+            to {transform: translateY(0); opacity: 1;}
+        }
+        label {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>Enter Student Details</h1>
+
+    <form method="post" id="studentForm">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Submit</button>
+    </form>
+
+    {% if total_percentage %}
+        <p id="percentageLabel"><strong>Last Submitted Student Percentage: </strong>{{ total_percentage }}%</p>
+    {% endif %}
+
+    {% if students %}
+        <h2>All Submitted Students</h2>
+        <textarea id="studentList" rows="12" readonly class="show">{% for s in students %}
+Name: {{ s.name }}
+DOB: {{ s.dob }}
+Address: {{ s.address }}
+Contact: {{ s.contact }}
+Email: {{ s.email }}
+English: {{ s.english }}
+Physics: {{ s.physics }}
+Chemistry: {{ s.chemistry }}
+Math: {{ s.math }}
+Computer Science: {{ s.computer }}
+Percentage: {{ s.percentage }}%
+---------------------------
+{% endfor %}</textarea>
+    {% endif %}
+
+    <script>
+        // Fade in animation for textarea
+        window.addEventListener('load', () => {
+            const ta = document.getElementById('studentList');
+            if(ta){
+                ta.classList.add('show');
+            }
+        });
+    </script>
+</body>
+</html>

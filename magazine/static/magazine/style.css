@@ -1,0 +1,123 @@
+/* Global background with animated gradient */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    color: #fff;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Gradient animation */
+@keyframes gradientShift {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Editor panel with glassmorphism */
+.editor {
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(16px);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+    width: 100%;
+    max-width: 650px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+/* Inputs and buttons styled with neon glow */
+.editor input, .editor select, .editor button {
+    margin: 12px;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    transition: 0.3s;
+    font-size: 14px;
+}
+
+.editor input[type="text"], .editor input[type="file"], .editor select {
+    width: 80%;
+}
+
+.editor input:focus, .editor select:focus {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #00f2fe;
+}
+
+/* Neon gradient button */
+.editor button {
+    background: linear-gradient(90deg, #00f2fe, #4facfe);
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    box-shadow: 0 0 15px rgba(0,242,254,0.6);
+}
+
+.editor button:hover {
+    transform: scale(1.08);
+    background: linear-gradient(90deg, #43e97b, #38f9d7);
+    box-shadow: 0 0 20px rgba(67,233,123,0.8);
+}
+
+/* Cover container with fixed sizes */
+.cover {
+    position: relative;
+    border: 4px solid #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 50px rgba(0,0,0,0.8);
+    margin-top: 20px;
+    background: rgba(255,255,255,0.05);
+}
+
+/* Page size options */
+.cover.A4 {
+    width: 794px;   /* A4 at 96dpi approx */
+    height: 1123px;
+}
+
+.cover.A3 {
+    width: 1123px;  /* A3 at 96dpi approx */
+    height: 1587px;
+}
+
+/* Image styling */
+.cover-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    z-index: 0;
+    opacity: 0.85;
+    filter: brightness(0.9) contrast(1.1);
+}
+
+/* Headline styling with outline */
+.cover h1 {
+    z-index: 1;
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    padding: 20px;
+    position: absolute;
+    color: #fff;
+    text-shadow: 0 0 20px #00f2fe;
+    -webkit-text-stroke: 2px #ff0000; /* outline color */
+    cursor: move;
+    transition: 0.3s;
+}
+
+/* Dragging effect */
+.cover h1:active {
+    transform: scale(1.05);
+    text-shadow: 0 0 25px #ff00ff;
+}

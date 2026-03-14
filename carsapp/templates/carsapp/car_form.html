@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Car Selection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background: linear-gradient(135deg, #74ebd5 0%, #ACB6E5 100%); height: 100vh; }
+        .card {
+            margin-top: 80px;
+            margin-bottom: 90px;
+            border-radius: 20px;
+            transform: perspective(1000px) rotateY(0deg);
+            transition: transform 0.6s ease;
+        }
+        .card:hover {
+            transform: perspective(1000px) rotateY(10deg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+        .btn-custom {
+            background: linear-gradient(45deg, #007bff, #00c6ff);
+            color: white;
+            border-radius: 50px;
+            transition: 0.4s;
+        }
+        .btn-custom:hover {
+            transform: scale(1.05);
+            background: linear-gradient(45deg, #0056b3, #0096c7);
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="card shadow-lg p-4">
+        <h3 class="text-center mb-4">🚗 Select Your Car</h3>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="mb-3">
+                {{ form.manufacturer.label_tag }}
+                {{ form.manufacturer }}
+            </div>
+            <div class="mb-3">
+                {{ form.model_name.label_tag }}
+                {{ form.model_name }}
+            </div>
+            <button type="submit" class="btn btn-custom w-100">Submit</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>

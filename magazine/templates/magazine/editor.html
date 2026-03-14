@@ -1,0 +1,158 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Magazine Cover Designer</title>
+    <link rel="stylesheet" href="{% static 'magazine/style.css' %}">
+</head>
+<body>
+    <div class="editor">
+        <h2>🎨 Design Your Magazine Cover</h2>
+        <form method="POST" enctype="multipart/form-data" id="coverForm">
+            {% csrf_token %}
+            <label>Main Title:</label>
+            <input type="text" name="main_title" id="mainTitleInput" value="{{ main_title }}"><br>
+
+            <label>Subtitle:</label>
+            <input type="text" name="subtitle" id="subtitleInput" value="{{ subtitle }}"><br>
+
+            <label>Message:</label>
+            <input type="text" name="message" id="messageInput" value="{{ message }}"><br>
+
+            <label>Background Color:</label>
+            <input type="color" name="bg_color" id="bgColor" value="{{ bg_color }}"><br>
+
+            <label>Font Size:</label>
+            <input type="range" name="font_size" id="fontSize" min="24" max="96" value="{{ font_size }}"><br>
+
+            <label>Font Color:</label>
+            <input type="color" name="font_color" id="fontColor" value="{{ font_color }}"><br>
+
+            <label>Outline Color:</label>
+            <input type="color" name="outline_color" id="outlineColor" value="{{ outline_color }}"><br>
+
+            <label>Font Family:</label>
+            <select name="font_family" id="fontFamily">
+                <option value="Georgia">Georgia</option>
+                <option value="Arial">Arial</option>
+                <option value="Courier New">Courier New</option>
+                <option value="Orbitron">Orbitron</option>
+                <option value="Poppins">Poppins</option>
+            </select><br>
+
+            <label>Page Size:</label>
+            <select name="page_size" id="pageSize">
+                <option value="A4">A4</option>
+                <option value="A3">A3</option>
+            </select><br>
+
+            <label>Upload Image:</label>
+            <input type="file" name="image_file" accept="image/*"><br>
+
+            <button type="submit">Save Cover</button>
+        </form>
+    </div>
+
+    <div class="cover {{ page_size }}" id="coverPreview" style="background-color: {{ bg_color }};">
+        {% if image_url %}
+        <img src="{{ image_url }}" alt="Cover Image" id="previewImage" class="cover-image">
+        {% endif %}
+        <h1 id="previewMainTitle"
+            style="color: {{ font_color }};
+                   font-size: {{ font_size }}px;
+                   font-family: {{ font_family }};
+                   -webkit-text-stroke: 2px {{ outline_color }};">
+            {{ main_title }}
+        </h1>
+        <h2 id="previewSubtitle"
+            style="color: {{ font_color }};
+                   font-size: {{ font_size|add:"-12" }}px;
+                   font-family: {{ font_family }};
+                   -webkit-text-stroke: 1px {{ outline_color }};">
+            {{ subtitle }}
+        </h2>
+        <p id="previewMessage"
+           style="color: {{ font_color }};
+                  font-size: {{ font_size|add:"-20" }}px;
+                  font-family: {{ font_family }};
+                  -webkit-text-stroke: 1px {{ outline_color }};">
+            {{ message }}
+        </p>
+    </div>
+
+    <script>
+        // Live preview updates
+        const updateText = (inputId, previewId) => {
+            document.getElementById(inputId).addEventListener("input", e => {
+                document.getElementById(previewId).textContent = e.target.value;
+            });
+        };
+        updateText("mainTitleInput", "previewMainTitle");
+        updateText("subtitleInput", "previewSubtitle");
+        updateText("messageInput", "previewMessage");
+
+        const bgColorInput = document.getElementById("bgColor");
+        const coverPreview = document.getElementById("coverPreview");
+        bgColorInput.addEventListener("input", () => coverPreview.style.backgroundColor = bgColorInput.value);
+
+        const fontSizeInput = document.getElementById("fontSize");
+        fontSizeInput.addEventListener("input", () => {
+            document.getElementById("previewMainTitle").style.fontSize = fontSizeInput.value + "px";
+            document.getElementById("previewSubtitle").style.fontSize = (parseInt(fontSizeInput.value) - 12) + "px";
+            document.getElementById("previewMessage").style.fontSize = (parseInt(fontSizeInput.value) - 20) + "px";
+        });
+
+        const fontColorInput = document.getElementById("fontColor");
+        fontColorInput.addEventListener("input", () => {
+            ["previewMainTitle","previewSubtitle","previewMessage"].forEach(id => {
+                document.getElementById(id).style.color = fontColorInput.value;
+            });
+        });
+
+        const outlineColorInput = document.getElementById("outlineColor");
+        outlineColorInput.addEventListener("input", () => {
+            ["previewMainTitle","previewSubtitle","previewMessage"].forEach(id => {
+                document.getElementById(id).style.webkitTextStroke = "2px " + outlineColorInput.value;
+            });
+        });
+
+        const fontFamilyInput = document.getElementById("fontFamily");
+        fontFamilyInput.addEventListener("change", () => {
+            ["previewMainTitle","previewSubtitle","previewMessage"].forEach(id => {
+                document.getElementById(id).style.fontFamily = fontFamilyInput.value;
+            });
+        });
+
+        // Constrained drag for all text blocks
+        function makeDraggable(element) {
+            element.style.position = "absolute";
+            element.style.cursor = "move";
+            element.onmousedown = function(event) {
+                let shiftX = event.clientX - element.getBoundingClientRect().left;
+                let shiftY = event.clientY - element.getBoundingClientRect().top;
+
+                function moveAt(pageX, pageY) {
+                    let newLeft = pageX - shiftX - coverPreview.offsetLeft;
+                    let newTop = pageY - shiftY - coverPreview.offsetTop;
+                    newLeft = Math.max(0, Math.min(newLeft, coverPreview.offsetWidth - element.offsetWidth));
+                    newTop = Math.max(0, Math.min(newTop, coverPreview.offsetHeight - element.offsetHeight));
+                    element.style.left = newLeft + "px";
+                    element.style.top = newTop + "px";
+                }
+
+                function onMouseMove(event) { moveAt(event.pageX, event.pageY); }
+                document.addEventListener("mousemove", onMouseMove);
+
+                element.onmouseup = function() {
+                    document.removeEventListener("mousemove", onMouseMove);
+                    element.onmouseup = null;
+                };
+            };
+            element.ondragstart = () => false;
+        }
+
+        ["previewMainTitle","previewSubtitle","previewMessage"].forEach(id => makeDraggable(document.getElementById(id)));
+    </script>
+</body>
+</html>
