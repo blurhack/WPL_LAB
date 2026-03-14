@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Institutes List</title>
+</head>
+<body>
+    <h1>Select an Institute</h1>
+    <form method="post">
+        {% csrf_token %}
+        <select name="institute">
+            <option value="">-- Select an Institute --</option>
+            {% for inst in institutes %}
+                <option value="{{ inst.institute_id }}">{{ inst.name }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit">Show Details</button>
+    </form>
+
+    {% if details %}
+        <h2>Institute Details</h2>
+        <p>Name: {{ details.name }}</p>
+        <p>Number of Courses: {{ details.courses }}</p>
+    {% endif %}
+</body>
+</html>

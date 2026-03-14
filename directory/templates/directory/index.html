@@ -1,0 +1,34 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Website Directory</title>
+    <link rel="stylesheet" href="{% static 'directory/style.css' %}">
+</head>
+<body>
+    <h1>Website Directory</h1>
+    <a href="{% url 'add_category' %}">Add Category</a> | 
+    <a href="{% url 'add_page' %}">Add Page</a>
+    <hr>
+    {% for category in categories %}
+        <div class="category">
+            <h2>{{ category.name }}</h2>
+            <p>Likes: {{ category.likes }} 
+               <a href="{% url 'like_category' category.id %}">👍 Like</a>
+            </p>
+            <ul>
+            {% for page in category.page_set.all %}
+                <li><a href="{{ page.url }}">{{ page.title }}</a> ({{ page.views }} views)</li>
+            {% endfor %}
+            {% for page in category.page_set.all %}
+    <li>
+        <a href="{% url 'page_click' page.id %}">{{ page.title }}</a>
+        ({{ page.views }} views)
+    </li>
+{% endfor %}
+
+            </ul>
+        </div>
+    {% endfor %}
+</body>
+</html>

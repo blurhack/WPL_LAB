@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Insert Works Data</title>
+</head>
+<body>
+    <h1>Insert Works Data</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+    <p><a href="{% url 'employees_by_company' %}">Search Employees by Company</a></p>
+</body>
+</html>

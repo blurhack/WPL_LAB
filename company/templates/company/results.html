@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Search Employees</title>
+</head>
+<body>
+    <h1>Search Employees by Company</h1>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Search</button>
+    </form>
+
+    {% if results %}
+        <h2>Results:</h2>
+        <ul>
+        {% for name, city in results %}
+            <li>{{ name }} - {{ city }}</li>
+        {% endfor %}
+        </ul>
+    {% endif %}
+</body>
+</html>

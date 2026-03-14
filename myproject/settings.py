@@ -26,6 +26,10 @@ INSTALLED_APPS = [
     'carsapp',
     'studentapp',
     'groceryapp',
+    'blog',        # solved exercise
+    'directory',   # Lab Assignment 1
+    'company',     # Lab Assignment 2
+    'institutes',  
 ]
 
 MIDDLEWARE = [

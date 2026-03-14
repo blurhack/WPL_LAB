@@ -15,7 +15,9 @@ urlpatterns = [
     path('', include('carsapp.urls')),
     path('', include('studentapp.urls')),
 path('', include('groceryapp.urls')),
-
+path('company/', include('company.urls')),
+path('directory/', include('directory.urls')),
+    path('institutes/', include('institutes.urls')),
 
  # new app at /2/
 ]+ static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
